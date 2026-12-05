@@ -54,7 +54,7 @@ $(TARGET).nro: $(BUILD)/$(TARGET).elf $(BUILD)/$(TARGET).nacp $(ICON) Assets/log
 	cp Assets/logo.bmp $(ROMFS)/Assets/
 	elf2nro $< $@ --icon=$(ICON) --nacp=$(BUILD)/$(TARGET).nacp --romfsdir=$(ROMFS)
 
-$(BUILD)/$(TARGET).nacp:
+$(BUILD)/$(TARGET).nacp: Makefile.switch
 	@mkdir -p $(BUILD)
 	nacptool --create "$(APP_TITLE)" "$(APP_AUTHOR)" "$(APP_VERSION)" $@
 
